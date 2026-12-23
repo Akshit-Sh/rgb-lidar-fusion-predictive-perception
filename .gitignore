@@ -18,3 +18,7 @@ data/*.npz
 bags/*.db3
 bags/*.mcap
 bags/*.bag
+
+# Local backup files
+*.backup
+*.before_*
