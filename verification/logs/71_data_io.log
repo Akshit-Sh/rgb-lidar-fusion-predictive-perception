@@ -1,0 +1,38 @@
+# step: 71_data_io
+# cwd: /home/claude/evidence/reconstruction_checks
+# command: /home/claude/venv/bin/python /home/claude/evidence/reconstruction_checks/scripts/71_data_io.py
+# started_utc: 2026-11-20T01:48:52Z
+# ---- combined stdout+stderr ----
+[PASS] RC-71-01: valid NPZ loads: shapes
+      expected=((24, 64, 64, 3), (24, 360), (24, 20, 20))
+      observed=((24, 64, 64, 3), (24, 360), (24, 20, 20))
+[PASS] RC-71-02: missing file -> FileNotFoundError
+      expected='FileNotFoundError raised'
+      observed='FileNotFoundError: /tmp/tmp8_0in2ir/nope.npz'
+[PASS] RC-71-03: missing 'occupancy' array -> ValueError
+      expected='ValueError raised'
+      observed="ValueError: Missing arrays: ['occupancy']"
+[PASS] RC-71-04: unequal sample counts -> ValueError
+      expected='ValueError raised'
+      observed='ValueError: Sample counts differ'
+[PASS] RC-71-05: camera not NxHxWx3 -> ValueError
+      expected='ValueError raised'
+      observed='ValueError: camera must be NxHxWx3'
+[PASS] RC-71-06: lidar not 2-D -> ValueError
+      expected='ValueError raised'
+      observed='ValueError: lidar must be NxR'
+[PASS] RC-71-07: occupancy not Nx20x20 -> ValueError
+      expected='ValueError raised'
+      observed='ValueError: occupancy must be Nx20x20'
+[PASS] RC-71-08: pickled object array refused (allow_pickle=False) -> ValueError
+      expected='ValueError raised'
+      observed='ValueError: Object arrays cannot be loaded when allow_pickle=False'
+[OBSERVE] RC-71-09: value-range validation (occupancy in [0,1], camera dtype/range, lidar units)
+      expected='n/a (no pass criterion defined)'
+      observed='not performed by load_dataset'
+      note=loader checks shapes/keys only; docs say occupancy must be in [0,1] but this is not enforced
+
+SUMMARY 71_data_io {'PASS': 8, 'OBSERVE': 1}
+# ---- end ----
+# finished_utc: 2026-11-20T01:48:52Z
+# exit_code: 0

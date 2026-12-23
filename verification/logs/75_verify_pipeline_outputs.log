@@ -1,0 +1,87 @@
+# step: 75_verify_pipeline_outputs
+# cwd: /home/claude/evidence/reconstruction_checks
+# command: /home/claude/venv/bin/python /home/claude/evidence/reconstruction_checks/scripts/75_verify_pipeline_outputs.py
+# started_utc: 2026-11-20T01:49:11Z
+# ---- combined stdout+stderr ----
+[PASS] RC-75-01: evaluate_npz.py CSV == hand-derived micro-aggregate (tp21 fp4 fn4 tn771 P=R=F1=.84 IoU=21/29)
+      expected=[21, 4, 4, 771, 0.84, 0.84, 0.7241379310344828, 0.84]
+      observed=[21.0, 4.0, 4.0, 771.0, 0.84, 0.84, 0.7241379310344828, 0.8399999999999999]
+      note=input: inputs/synthetic_pred_gt.npz, soft preds 0.9/0.1, 2 samples; synthetic arithmetic check only
+[PASS] RC-75-02.camera: train_models.py wrote camera_encoder_reconstructed.pt
+      expected=True
+      observed=True
+[PASS] RC-75-03.camera: camera checkpoint loads (weights_only=True) and runs
+      expected=((1, 512), (1, 20, 20))
+      observed=((1, 512), (1, 20, 20))
+[PASS] RC-75-04.camera: 3 epochs logged with finite losses
+      expected=(3, True)
+      observed=(3, True)
+[OBSERVE] RC-75-05.camera: loss trajectory on synthetic RANDOM labels (train_loss by epoch)
+      expected='n/a (no pass criterion defined)'
+      observed=[0.641395, 0.308456, 0.264905]
+      note=not evidence of learning or accuracy
+[PASS] RC-75-02.lidar: train_models.py wrote lidar_encoder_reconstructed.pt
+      expected=True
+      observed=True
+[PASS] RC-75-03.lidar: lidar checkpoint loads (weights_only=True) and runs
+      expected=((1, 256), (1, 20, 20))
+      observed=((1, 256), (1, 20, 20))
+[PASS] RC-75-04.lidar: 3 epochs logged with finite losses
+      expected=(3, True)
+      observed=(3, True)
+[OBSERVE] RC-75-05.lidar: loss trajectory on synthetic RANDOM labels (train_loss by epoch)
+      expected='n/a (no pass criterion defined)'
+      observed=[0.686168, 0.625955, 0.449721]
+      note=not evidence of learning or accuracy
+[OBSERVE] RC-75-06: train_models.py imports/calls preprocess_camera or preprocess_lidar?
+      expected='n/a (no pass criterion defined)'
+      observed=(False, False)
+      note=training bypasses the inference preprocessing; camera frames are NOT resized to 256x256 in training (inference resizes), so training/inference input geometry can diverge
+[PASS] RC-75-07: LiDAR: train_models inline normalisation == preprocess_lidar on 50 scans incl NaN/inf/out-of-range
+      expected=array([[[0.63696164, 0.2697867 , 0.04097352, ..., 0.9011081 ,
+         0.3417426 , 0.2389437 ]],
+
+       [[0.821792  , 0.58498263, 0.47658837, ..., 0.9423606 ,
+         0.8022462 , 0.12236755]],
+
+       [[0.12442859, 0.61624175, 0.27120665, ..., 0.268176  ,
+         0.21546148, 0.8483128 ]],
+
+       ...,
+
+       [[0.17200199, 0.62394387, 0.30408633, ..., 0.7892595 ,
+         0.3632717 , 0.21027456]],
+
+       [[0.3859333 , 0.7407132 , 0.77739596, ..., 0.19458939,
+         0.54696834, 0.2672621 ]],
+
+       [[0.8531802 , 0.01527569, 0.96201545, ..., 0.08151451,
+         0.61163116, 0.3010838 ]]], shape=(50, 1, 360), dtype=float32)
+      observed=array([[[0.63696164, 0.2697867 , 0.04097352, ..., 0.9011081 ,
+         0.3417426 , 0.2389437 ]],
+
+       [[0.821792  , 0.58498263, 0.47658837, ..., 0.9423606 ,
+         0.8022462 , 0.12236755]],
+
+       [[0.12442859, 0.61624175, 0.27120665, ..., 0.268176  ,
+         0.21546148, 0.8483128 ]],
+
+       ...,
+
+       [[0.17200199, 0.62394387, 0.30408633, ..., 0.7892595 ,
+         0.3632717 , 0.21027456]],
+
+       [[0.3859333 , 0.7407132 , 0.77739596, ..., 0.19458939,
+         0.54696834, 0.2672621 ]],
+
+       [[0.8531802 , 0.01527569, 0.96201545, ..., 0.08151451,
+         0.61163116, 0.3010838 ]]], shape=(50, 1, 360), dtype=float32)
+[OBSERVE] RC-75-08: train_models camera scaling heuristic 'if x.max()>1: x/=255' on an all-ones uint8 dataset -> max after
+      expected='n/a (no pass criterion defined)'
+      observed=1.0
+      note=heuristic keyed on dataset max: a uint8 dataset whose max pixel is <=1 would be left unscaled (edge case)
+
+SUMMARY 75_verify_pipeline_outputs {'PASS': 8, 'OBSERVE': 4}
+# ---- end ----
+# finished_utc: 2026-11-20T01:49:13Z
+# exit_code: 0

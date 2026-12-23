@@ -1,0 +1,5 @@
+flowchart TD
+A[Source code and config] --> B[Unit tests] --> C[Preprocessing/model tests]
+C --> D[ROS node tests] --> E[Topic integration test]
+E --> F[Gazebo system test] --> G[Sequential trial validation]
+G --> H[Held-out performance evaluation] --> I[Archive bags, logs and parameters]

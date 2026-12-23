@@ -1,0 +1,170 @@
+[
+ {
+  "id": "RC-40-01",
+  "status": "PASS",
+  "description": "perfect 4x4 overlap",
+  "expected": "[16, 0, 0, 384, 1, 1, 1, 1]",
+  "observed": "[16, 0, 0, 384, 1.0, 1.0, 1.0, 1.0]",
+  "note": ""
+ },
+ {
+  "id": "RC-40-01-sum",
+  "status": "PASS",
+  "description": "tp+fp+fn+tn == number of cells",
+  "expected": "400",
+  "observed": "400",
+  "note": ""
+ },
+ {
+  "id": "RC-40-02",
+  "status": "PASS",
+  "description": "disjoint 4x4 blocks",
+  "expected": "[0, 16, 16, 368, 0, 0, 0, 0]",
+  "observed": "[0, 16, 16, 368, 0.0, 0.0, 0.0, 0.0]",
+  "note": ""
+ },
+ {
+  "id": "RC-40-02-sum",
+  "status": "PASS",
+  "description": "tp+fp+fn+tn == number of cells",
+  "expected": "400",
+  "observed": "400",
+  "note": ""
+ },
+ {
+  "id": "RC-40-03",
+  "status": "PASS",
+  "description": "2-column offset: overlap 8, each 16 (tp8 fp8 fn8; IoU 8/24)",
+  "expected": "[8, 8, 8, 376, 0.5, 0.5, 0.3333333333333333, 0.5]",
+  "observed": "[8, 8, 8, 376, 0.5, 0.5, 0.3333333333333333, 0.5]",
+  "note": ""
+ },
+ {
+  "id": "RC-40-03-sum",
+  "status": "PASS",
+  "description": "tp+fp+fn+tn == number of cells",
+  "expected": "400",
+  "observed": "400",
+  "note": ""
+ },
+ {
+  "id": "RC-40-04",
+  "status": "PASS",
+  "description": "over-prediction: 6x6 pred contains 4x4 gt (tp16 fp20 fn0)",
+  "expected": "[16, 20, 0, 364, 0.4444444444444444, 1, 0.4444444444444444, 0.6153846153846154]",
+  "observed": "[16, 20, 0, 364, 0.4444444444444444, 1.0, 0.4444444444444444, 0.6153846153846153]",
+  "note": ""
+ },
+ {
+  "id": "RC-40-04-sum",
+  "status": "PASS",
+  "description": "tp+fp+fn+tn == number of cells",
+  "expected": "400",
+  "observed": "400",
+  "note": ""
+ },
+ {
+  "id": "RC-40-05",
+  "status": "PASS",
+  "description": "under-prediction: 4x4 pred inside 6x6 gt (tp16 fp0 fn20)",
+  "expected": "[16, 0, 20, 364, 1, 0.4444444444444444, 0.4444444444444444, 0.6153846153846154]",
+  "observed": "[16, 0, 20, 364, 1.0, 0.4444444444444444, 0.4444444444444444, 0.6153846153846153]",
+  "note": ""
+ },
+ {
+  "id": "RC-40-05-sum",
+  "status": "PASS",
+  "description": "tp+fp+fn+tn == number of cells",
+  "expected": "400",
+  "observed": "400",
+  "note": ""
+ },
+ {
+  "id": "RC-40-06",
+  "status": "PASS",
+  "description": "empty prediction vs non-empty gt",
+  "expected": "[0, 0, 16, 384, 0, 0, 0, 0]",
+  "observed": "[0, 0, 16, 384, 0.0, 0.0, 0.0, 0.0]",
+  "note": ""
+ },
+ {
+  "id": "RC-40-06-sum",
+  "status": "PASS",
+  "description": "tp+fp+fn+tn == number of cells",
+  "expected": "400",
+  "observed": "400",
+  "note": ""
+ },
+ {
+  "id": "RC-40-07",
+  "status": "OBSERVE",
+  "description": "empty prediction vs empty gt (0/0 case) -> precision,recall,iou,f1",
+  "expected": "'n/a (no pass criterion defined)'",
+  "observed": "[0.0, 0.0, 0.0, 0.0]",
+  "note": "implementation convention returns 0.0 (mathematically undefined; some protocols score 1.0). Must be stated if empty frames occur in real data"
+ },
+ {
+  "id": "RC-40-08",
+  "status": "PASS",
+  "description": "threshold is inclusive: 0.5 and 0.9 positive, 0.4999 negative (tp2 fn1)",
+  "expected": "[2, 0, 1, 397, 1, 0.6666666666666666, 0.6666666666666666, 0.8]",
+  "observed": "[2, 0, 1, 397, 1.0, 0.6666666666666666, 0.6666666666666666, 0.8]",
+  "note": ""
+ },
+ {
+  "id": "RC-40-08-sum",
+  "status": "PASS",
+  "description": "tp+fp+fn+tn == number of cells",
+  "expected": "400",
+  "observed": "400",
+  "note": ""
+ },
+ {
+  "id": "RC-40-09",
+  "status": "PASS",
+  "description": "custom threshold 0.95 makes 0.9 negative (tp0)",
+  "expected": "0",
+  "observed": "0",
+  "note": ""
+ },
+ {
+  "id": "RC-40-10",
+  "status": "PASS",
+  "description": "shape mismatch raises ValueError",
+  "expected": "'ValueError raised'",
+  "observed": "'ValueError: Shape mismatch: (20, 20) vs (10, 10)'",
+  "note": ""
+ },
+ {
+  "id": "RC-40-11",
+  "status": "PASS",
+  "description": "200 random 20x20 soft grids vs independent cell-loop reference (max abs diff, counts exact)",
+  "expected": "0.0",
+  "observed": "0.0",
+  "note": "independent re-implementation written for this check; same >=0.5 convention"
+ },
+ {
+  "id": "RC-40-12",
+  "status": "PASS",
+  "description": "identity IoU = F1/(2-F1)",
+  "expected": "0.3333333333333333",
+  "observed": "0.3333333333333333",
+  "note": ""
+ },
+ {
+  "id": "RC-40-13",
+  "status": "PASS",
+  "description": "batch Nx20x20 is micro-aggregated over all cells: tp=12+9, fp=4, fn=4, tn=771",
+  "expected": "[21, 4, 4, 771, 0.84, 0.84, 0.7241379310344828, 0.84]",
+  "observed": "[21, 4, 4, 771, 0.84, 0.84, 0.7241379310344828, 0.8399999999999999]",
+  "note": ""
+ },
+ {
+  "id": "RC-40-13-sum",
+  "status": "PASS",
+  "description": "tp+fp+fn+tn == number of cells",
+  "expected": "800",
+  "observed": "800",
+  "note": ""
+ }
+]

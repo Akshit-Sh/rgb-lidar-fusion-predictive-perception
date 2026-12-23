@@ -1,0 +1,9 @@
+# step: 74_evaluate_npz
+# cwd: /home/claude/evidence/reconstruction_checks
+# command: /home/claude/venv/bin/python /home/claude/scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/scripts/evaluate_npz.py --input /home/claude/evidence/reconstruction_checks/inputs/synthetic_pred_gt.npz --output /home/claude/evidence/reconstruction_checks/outputs/evaluate_npz_metrics.csv
+# started_utc: 2026-11-20T01:49:11Z
+# ---- combined stdout+stderr ----
+{'tp': 21, 'fp': 4, 'fn': 4, 'tn': 771, 'precision': 0.84, 'recall': 0.84, 'iou': 0.7241379310344828, 'f1': 0.8399999999999999}
+# ---- end ----
+# finished_utc: 2026-11-20T01:49:11Z
+# exit_code: 0

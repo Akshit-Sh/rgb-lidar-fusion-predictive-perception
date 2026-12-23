@@ -1,0 +1,53 @@
+# step: 10_syntax_and_static
+# cwd: /home/claude/evidence/reconstruction_checks
+# command: /home/claude/venv/bin/python /home/claude/evidence/reconstruction_checks/scripts/10_syntax_and_static.py
+# started_utc: 2026-11-20T01:48:39Z
+# ---- combined stdout+stderr ----
+[PASS] RC-10-01: ast.parse on all 13 .py files in main tree
+      expected=[]
+      observed=[]
+   parsed: scripts/evaluate_npz.py
+   parsed: scripts/smoke_test.py
+   parsed: scripts/train_models.py
+   parsed: src/fusion_perception/fusion_perception/__init__.py
+   parsed: src/fusion_perception/fusion_perception/data_io.py
+   parsed: src/fusion_perception/fusion_perception/metrics.py
+   parsed: src/fusion_perception/fusion_perception/models.py
+   parsed: src/fusion_perception/fusion_perception/prediction.py
+   parsed: src/fusion_perception/fusion_perception/preprocess.py
+   parsed: src/fusion_perception/fusion_perception/ros_nodes.py
+   parsed: src/fusion_perception/launch/system.launch.py
+   parsed: src/fusion_perception/setup.py
+   parsed: src/fusion_perception/test/test_core.py
+[PASS] RC-10-02: ast.parse on 15 .py files inside reference/original_uploaded_reconstruction.zip
+      expected=[]
+      observed=[]
+      note=secondary: retained starter archive, not the main package
+[PASS] RC-10-03: project.yaml parses as YAML
+      expected=True
+      observed=True
+[PASS] RC-10-04: package.xml parses as XML
+      expected=True
+      observed=True
+[PASS] RC-10-05: 9 console_scripts entry points declared
+      expected=9
+      observed=9
+[PASS] RC-10-06: every entry-point function exists in ros_nodes.py (static AST check)
+      expected=[]
+      observed=[]
+[PASS] RC-10-07: all entry-point names appear in system.launch.py node list
+      expected=[]
+      observed=[]
+[OBSERVE] RC-10-08: launch file imports launch_ros; package.xml exec_depends on launch_ros?
+      expected='n/a (no pass criterion defined)'
+      observed=False
+      note=static observation only; colcon/rosdep not run
+[OBSERVE] RC-10-09: project.yaml is read by any python source? (grep 'yaml' in package/scripts)
+      expected='n/a (no pass criterion defined)'
+      observed=False
+      note=False => config/project.yaml values are documentation only; nodes use hard-coded defaults
+
+SUMMARY 10_syntax_and_static {'PASS': 7, 'OBSERVE': 2}
+# ---- end ----
+# finished_utc: 2026-11-20T01:48:39Z
+# exit_code: 0

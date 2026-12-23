@@ -1,0 +1,77 @@
+# step: 50_const_velocity
+# cwd: /home/claude/evidence/reconstruction_checks
+# command: /home/claude/venv/bin/python /home/claude/evidence/reconstruction_checks/scripts/50_const_velocity.py
+# started_utc: 2026-11-20T01:48:50Z
+# ---- combined stdout+stderr ----
+[PASS] RC-50-01: +1 col/frame, steps=1: block cols 5:9 -> 6:10
+      expected=True
+      observed=True
+[PASS] RC-50-02: +1 col/frame, steps=2: -> cols 7:11
+      expected=True
+      observed=True
+[PASS] RC-50-03: +1 row/frame: rows 5:9 -> 6:10
+      expected=True
+      observed=True
+[PASS] RC-50-04: diagonal (+1,+1)
+      expected=True
+      observed=True
+[PASS] RC-50-05: negative direction (-1 col): cols 3:7 -> 2:6
+      expected=True
+      observed=True
+[PASS] RC-50-06: static object: prediction == current
+      expected=True
+      observed=True
+[PASS] RC-50-07: previous grid empty -> returns current
+      expected=True
+      observed=True
+[PASS] RC-50-08: current grid empty -> returns current (empty)
+      expected=True
+      observed=True
+[PASS] RC-50-09: object reaches right edge exactly (cols 16:20)
+      expected=True
+      observed=True
+[PASS] RC-50-10: object leaving grid is clipped (8 cells remain at cols 18:20) and does NOT wrap to cols 0:2
+      expected=True
+      observed=True
+[PASS] RC-50-10b: no wrap-around: columns 0:2 are empty
+      expected=0.0
+      observed=0.0
+[PASS] RC-50-11: soft values (0.9) are translated intact (float32)
+      expected=True
+      observed=True
+[PASS] RC-50-12: output dtype float32 and shape (20,20)
+      expected=(dtype('float32'), (20, 20))
+      observed=(dtype('float32'), (20, 20))
+[PASS] RC-50-13: input arrays not mutated and output is a new array
+      expected=(True, True)
+      observed=(True, True)
+[PASS] RC-50-14: steps=0 -> identity (current)
+      expected=True
+      observed=True
+[PASS] RC-50-15: mismatched shapes rejected
+      expected='ValueError raised'
+      observed='ValueError: Expected equal 2-D grids'
+[PASS] RC-50-16: 3-D input rejected
+      expected='ValueError raised'
+      observed='ValueError: Expected equal 2-D grids'
+[PASS] RC-50-17: linear +2 col/frame: CV-baseline IoU=1.0; persistence (copy current) IoU=8/24
+      expected=[1.0, 0.3333333333333333]
+      observed=[1.0, 0.3333333333333333]
+      note=synthetic demonstration that the baseline implements extrapolation; says nothing about real-scene accuracy
+[OBSERVE] RC-50-18: two objects moving in opposite directions: prediction == current (global centroid shift is ~0)?
+      expected='n/a (no pass criterion defined)'
+      observed=True
+      note=LIMITATION: baseline applies ONE global centroid shift to the whole grid; it cannot model independent object motion. A learned temporal predictor is a different thing and is NOT implemented here
+[OBSERVE] RC-50-19: fractional centroid shift (+0.5 col) -> columns occupied in prediction
+      expected='n/a (no pass criterion defined)'
+      observed=[6, 7]
+      note=np.rint rounds half-to-even; sub-cell motion is quantised
+[OBSERVE] RC-50-20: steps given as float 1.9 -> int() truncation: same as steps=1?
+      expected='n/a (no pass criterion defined)'
+      observed=True
+      note=no validation of 'steps'
+
+SUMMARY 50_const_velocity {'PASS': 18, 'OBSERVE': 3}
+# ---- end ----
+# finished_utc: 2026-11-20T01:48:50Z
+# exit_code: 0

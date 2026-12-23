@@ -1,0 +1,35 @@
+# step: 22_repo_smoke_test_script
+# cwd: /home/claude/evidence/reconstruction_checks
+# command: /home/claude/venv/bin/python /home/claude/scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/scripts/smoke_test.py
+# started_utc: 2026-11-20T01:48:40Z
+# ---- combined stdout+stderr ----
+{
+  "status": "PASS",
+  "notice": "Synthetic smoke test only, not research evidence",
+  "camera_feature": [
+    1,
+    512
+  ],
+  "lidar_feature": [
+    1,
+    256
+  ],
+  "fusion_grid": [
+    1,
+    20,
+    20
+  ],
+  "synthetic_metrics": {
+    "tp": 11,
+    "fp": 195,
+    "fn": 14,
+    "tn": 180,
+    "precision": 0.05339805825242718,
+    "recall": 0.44,
+    "iou": 0.05,
+    "f1": 0.09523809523809523
+  }
+}
+# ---- end ----
+# finished_utc: 2026-11-20T01:48:44Z
+# exit_code: 0

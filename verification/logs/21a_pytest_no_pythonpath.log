@@ -1,0 +1,30 @@
+# step: 21a_pytest_no_pythonpath
+# cwd: /home/claude/evidence/reconstruction_checks
+# command: /home/claude/venv/bin/python -m pytest /home/claude/scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/src/fusion_perception/test -p no:cacheprovider -v --junitxml=/home/claude/evidence/reconstruction_checks/outputs/pytest_21a_no_pythonpath.xml
+# started_utc: 2026-11-20T01:48:39Z
+# ---- combined stdout+stderr ----
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /home/claude/venv/bin/python
+rootdir: /home/claude/scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/src/fusion_perception
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+______________________ ERROR collecting test/test_core.py ______________________
+ImportError while importing test module '/home/claude/scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/src/fusion_perception/test/test_core.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/src/fusion_perception/test/test_core.py:2: in <module>
+    from fusion_perception.metrics import binary_metrics
+E   ModuleNotFoundError: No module named 'fusion_perception'
+- generated xml file: /home/claude/evidence/reconstruction_checks/outputs/pytest_21a_no_pythonpath.xml -
+=========================== short test summary info ============================
+ERROR ../../scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/src/fusion_perception/test/test_core.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.14s ===============================
+# ---- end ----
+# finished_utc: 2026-11-20T01:48:40Z
+# exit_code: 2

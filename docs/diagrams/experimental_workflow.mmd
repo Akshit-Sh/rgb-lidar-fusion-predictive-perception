@@ -1,0 +1,6 @@
+flowchart TD
+A[Paired RGB and LiDAR data] --> B[Timestamp alignment] --> C[Ground-truth association]
+C --> D[Episode-aware data split] --> E[Train modality encoders]
+E --> F[Train fusion head] --> G[Freeze checkpoints]
+G --> H[Sequential camera-only trial] --> I[Sequential LiDAR-only trial]
+I --> J[Sequential fusion trial] --> K[Held-out evaluation] --> L[Generate measured reports]

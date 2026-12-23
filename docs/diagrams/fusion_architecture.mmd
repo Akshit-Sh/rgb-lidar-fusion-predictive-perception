@@ -1,0 +1,6 @@
+flowchart LR
+A[RGB 256x256x3] --> B[Camera CNN] --> C[512-D feature]
+D[LiDAR 360 ranges] --> E[1-D LiDAR CNN] --> F[256-D feature]
+C --> G[Concatenate 768-D]
+F --> G
+G --> H[FC 256 + ReLU] --> I[FC 128 + ReLU] --> J[FC 400 + Sigmoid] --> K[20x20 occupancy]

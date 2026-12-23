@@ -1,0 +1,170 @@
+[
+ {
+  "id": "RC-50-01",
+  "status": "PASS",
+  "description": "+1 col/frame, steps=1: block cols 5:9 -> 6:10",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-50-02",
+  "status": "PASS",
+  "description": "+1 col/frame, steps=2: -> cols 7:11",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-50-03",
+  "status": "PASS",
+  "description": "+1 row/frame: rows 5:9 -> 6:10",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-50-04",
+  "status": "PASS",
+  "description": "diagonal (+1,+1)",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-50-05",
+  "status": "PASS",
+  "description": "negative direction (-1 col): cols 3:7 -> 2:6",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-50-06",
+  "status": "PASS",
+  "description": "static object: prediction == current",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-50-07",
+  "status": "PASS",
+  "description": "previous grid empty -> returns current",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-50-08",
+  "status": "PASS",
+  "description": "current grid empty -> returns current (empty)",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-50-09",
+  "status": "PASS",
+  "description": "object reaches right edge exactly (cols 16:20)",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-50-10",
+  "status": "PASS",
+  "description": "object leaving grid is clipped (8 cells remain at cols 18:20) and does NOT wrap to cols 0:2",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-50-10b",
+  "status": "PASS",
+  "description": "no wrap-around: columns 0:2 are empty",
+  "expected": "0.0",
+  "observed": "0.0",
+  "note": ""
+ },
+ {
+  "id": "RC-50-11",
+  "status": "PASS",
+  "description": "soft values (0.9) are translated intact (float32)",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-50-12",
+  "status": "PASS",
+  "description": "output dtype float32 and shape (20,20)",
+  "expected": "(dtype('float32'), (20, 20))",
+  "observed": "(dtype('float32'), (20, 20))",
+  "note": ""
+ },
+ {
+  "id": "RC-50-13",
+  "status": "PASS",
+  "description": "input arrays not mutated and output is a new array",
+  "expected": "(True, True)",
+  "observed": "(True, True)",
+  "note": ""
+ },
+ {
+  "id": "RC-50-14",
+  "status": "PASS",
+  "description": "steps=0 -> identity (current)",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-50-15",
+  "status": "PASS",
+  "description": "mismatched shapes rejected",
+  "expected": "'ValueError raised'",
+  "observed": "'ValueError: Expected equal 2-D grids'",
+  "note": ""
+ },
+ {
+  "id": "RC-50-16",
+  "status": "PASS",
+  "description": "3-D input rejected",
+  "expected": "'ValueError raised'",
+  "observed": "'ValueError: Expected equal 2-D grids'",
+  "note": ""
+ },
+ {
+  "id": "RC-50-17",
+  "status": "PASS",
+  "description": "linear +2 col/frame: CV-baseline IoU=1.0; persistence (copy current) IoU=8/24",
+  "expected": "[1.0, 0.3333333333333333]",
+  "observed": "[1.0, 0.3333333333333333]",
+  "note": "synthetic demonstration that the baseline implements extrapolation; says nothing about real-scene accuracy"
+ },
+ {
+  "id": "RC-50-18",
+  "status": "OBSERVE",
+  "description": "two objects moving in opposite directions: prediction == current (global centroid shift is ~0)?",
+  "expected": "'n/a (no pass criterion defined)'",
+  "observed": "True",
+  "note": "LIMITATION: baseline applies ONE global centroid shift to the whole grid; it cannot model independent object motion. A learned temporal predictor is a different thing and is NOT implemented here"
+ },
+ {
+  "id": "RC-50-19",
+  "status": "OBSERVE",
+  "description": "fractional centroid shift (+0.5 col) -> columns occupied in prediction",
+  "expected": "'n/a (no pass criterion defined)'",
+  "observed": "[6, 7]",
+  "note": "np.rint rounds half-to-even; sub-cell motion is quantised"
+ },
+ {
+  "id": "RC-50-20",
+  "status": "OBSERVE",
+  "description": "steps given as float 1.9 -> int() truncation: same as steps=1?",
+  "expected": "'n/a (no pass criterion defined)'",
+  "observed": "True",
+  "note": "no validation of 'steps'"
+ }
+]

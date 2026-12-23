@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="0.138" timestamp="2026-11-20T01:48:39.971615+00:00" hostname="vm"><testcase classname="" name="test.test_core" time="0.000"><error message="collection failure">ImportError while importing test module '/home/claude/scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/src/fusion_perception/test/test_core.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/src/fusion_perception/test/test_core.py:2: in &lt;module&gt;
+    from fusion_perception.metrics import binary_metrics
+E   ModuleNotFoundError: No module named 'fusion_perception'</error></testcase></testsuite></testsuites>

@@ -1,0 +1,9 @@
+# step: 80_tree_hash_after
+# cwd: /home/claude/evidence/reconstruction_checks
+# command: bash -c cd '/home/claude/scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project' && find . -type f -print0 | sort -z | xargs -0 sha256sum > '/home/claude/evidence/reconstruction_checks/outputs/source_tree_sha256_after.txt'; diff '/home/claude/evidence/reconstruction_checks/outputs/source_tree_sha256_before.txt' '/home/claude/evidence/reconstruction_checks/outputs/source_tree_sha256_after.txt' && echo 'SOURCE TREE UNCHANGED BY CHECKS'
+# started_utc: 2026-11-20T01:49:13Z
+# ---- combined stdout+stderr ----
+SOURCE TREE UNCHANGED BY CHECKS
+# ---- end ----
+# finished_utc: 2026-11-20T01:49:13Z
+# exit_code: 0

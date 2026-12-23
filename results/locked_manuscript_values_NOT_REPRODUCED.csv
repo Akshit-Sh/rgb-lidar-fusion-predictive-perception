@@ -1,0 +1,4 @@
+configuration,precision,recall,iou,f1,localisation_error_m,latency_ms,navigation_success_pct,collision_pct,mean_completion_time_s
+camera_only,0.820,0.790,0.673,0.805,0.38,31.2,86.7,13.3,78.4
+lidar_only,0.850,0.810,0.709,0.830,0.32,22.7,90.0,10.0,74.6
+fusion,0.910,0.890,0.818,0.900,0.21,37.6,95.8,4.2,70.8

@@ -1,0 +1,226 @@
+[
+ {
+  "id": "RC-20-00",
+  "status": "OBSERVE",
+  "description": "torch version / device",
+  "expected": "'n/a (no pass criterion defined)'",
+  "observed": "'2.15.0+cu132 cpu'",
+  "note": "synthetic random weights; outputs are NOT meaningful perception"
+ },
+ {
+  "id": "RC-20-01.B1",
+  "status": "PASS",
+  "description": "camera feature dim (B,512)",
+  "expected": "(1, 512)",
+  "observed": "(1, 512)",
+  "note": ""
+ },
+ {
+  "id": "RC-20-02.B1",
+  "status": "PASS",
+  "description": "LiDAR feature dim (B,256)",
+  "expected": "(1, 256)",
+  "observed": "(1, 256)",
+  "note": ""
+ },
+ {
+  "id": "RC-20-03.B1",
+  "status": "PASS",
+  "description": "camera-only occupancy (B,20,20)",
+  "expected": "(1, 20, 20)",
+  "observed": "(1, 20, 20)",
+  "note": ""
+ },
+ {
+  "id": "RC-20-04.B1",
+  "status": "PASS",
+  "description": "LiDAR-only occupancy (B,20,20)",
+  "expected": "(1, 20, 20)",
+  "observed": "(1, 20, 20)",
+  "note": ""
+ },
+ {
+  "id": "RC-20-05.B1",
+  "status": "PASS",
+  "description": "fusion occupancy (B,20,20)",
+  "expected": "(1, 20, 20)",
+  "observed": "(1, 20, 20)",
+  "note": ""
+ },
+ {
+  "id": "RC-20-06.B1",
+  "status": "PASS",
+  "description": "all three occupancy outputs finite and within [0,1]",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-20-01.B4",
+  "status": "PASS",
+  "description": "camera feature dim (B,512)",
+  "expected": "(4, 512)",
+  "observed": "(4, 512)",
+  "note": ""
+ },
+ {
+  "id": "RC-20-02.B4",
+  "status": "PASS",
+  "description": "LiDAR feature dim (B,256)",
+  "expected": "(4, 256)",
+  "observed": "(4, 256)",
+  "note": ""
+ },
+ {
+  "id": "RC-20-03.B4",
+  "status": "PASS",
+  "description": "camera-only occupancy (B,20,20)",
+  "expected": "(4, 20, 20)",
+  "observed": "(4, 20, 20)",
+  "note": ""
+ },
+ {
+  "id": "RC-20-04.B4",
+  "status": "PASS",
+  "description": "LiDAR-only occupancy (B,20,20)",
+  "expected": "(4, 20, 20)",
+  "observed": "(4, 20, 20)",
+  "note": ""
+ },
+ {
+  "id": "RC-20-05.B4",
+  "status": "PASS",
+  "description": "fusion occupancy (B,20,20)",
+  "expected": "(4, 20, 20)",
+  "observed": "(4, 20, 20)",
+  "note": ""
+ },
+ {
+  "id": "RC-20-06.B4",
+  "status": "PASS",
+  "description": "all three occupancy outputs finite and within [0,1]",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-20-07",
+  "status": "PASS",
+  "description": "actual tensor entering first fusion FC layer is (B,768) = 512+256",
+  "expected": "(3, 768)",
+  "observed": "(3, 768)",
+  "note": ""
+ },
+ {
+  "id": "RC-20-08",
+  "status": "PASS",
+  "description": "fusion head layer widths 768->256->128->400",
+  "expected": "[(768, 256), (256, 128), (128, 400)]",
+  "observed": "[(768, 256), (256, 128), (128, 400)]",
+  "note": ""
+ },
+ {
+  "id": "RC-20-09",
+  "status": "PASS",
+  "description": "config project.yaml dims == code dims",
+  "expected": "(512, 256, 768, 20, 20)",
+  "observed": "(512, 256, 768, 20, 20)",
+  "note": ""
+ },
+ {
+  "id": "RC-20-10",
+  "status": "PASS",
+  "description": "config 512+256 == 768",
+  "expected": "768",
+  "observed": "768",
+  "note": ""
+ },
+ {
+  "id": "RC-20-11",
+  "status": "PASS",
+  "description": "fusion rejects swapped feature dims (256-D cam, 512-D lidar)",
+  "expected": "'ValueError raised'",
+  "observed": "'ValueError: Expected 512-D camera and 256-D LiDAR features'",
+  "note": ""
+ },
+ {
+  "id": "RC-20-12",
+  "status": "PASS",
+  "description": "fusion rejects wrong camera dim 768",
+  "expected": "'ValueError raised'",
+  "observed": "'ValueError: Expected 512-D camera and 256-D LiDAR features'",
+  "note": ""
+ },
+ {
+  "id": "RC-20-13",
+  "status": "PASS",
+  "description": "eval-mode forward is deterministic",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-20-14",
+  "status": "PASS",
+  "description": "joint backward reaches every encoder/fusion parameter (excluding modality occupancy heads)",
+  "expected": "[]",
+  "observed": "[]",
+  "note": "end-to-end gradient flow only; no training quality claimed"
+ },
+ {
+  "id": "RC-20-15.cam",
+  "status": "PASS",
+  "description": "cam state_dict save -> load(weights_only=True) reproduces features",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-20-15.lid",
+  "status": "PASS",
+  "description": "lid state_dict save -> load(weights_only=True) reproduces features",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-20-16",
+  "status": "OBSERVE",
+  "description": "parameter counts (camera, lidar, fusion head)",
+  "expected": "'n/a (no pass criterion defined)'",
+  "observed": "[1347536, 265168, 281360]",
+  "note": ""
+ },
+ {
+  "id": "RC-20-17",
+  "status": "OBSERVE",
+  "description": "CameraCNN accepts non-256 inputs? 64x64 and 480x640 feature shapes",
+  "expected": "'n/a (no pass criterion defined)'",
+  "observed": "[(1, 512), (1, 512)]",
+  "note": "adaptive pooling makes the model size-agnostic, so the training script's lack of a 256x256 resize is not caught by shape errors"
+ },
+ {
+  "id": "RC-20-18",
+  "status": "OBSERVE",
+  "description": "LidarCNN accepts 180/360/720 beams? feature shapes",
+  "expected": "'n/a (no pass criterion defined)'",
+  "observed": "[(1, 256), (1, 256), (1, 256)]",
+  "note": ""
+ },
+ {
+  "id": "RC-20-19",
+  "status": "OBSERVE",
+  "description": "random-weight fusion output mean on random inputs (should be ~0.5; shows weights are untrained)",
+  "expected": "'n/a (no pass criterion defined)'",
+  "observed": "0.4984073340892792",
+  "note": ""
+ },
+ {
+  "id": "RC-20-20",
+  "status": "PASS",
+  "description": "offline pipeline raw(480x640x3, 360 beams) -> preprocess -> encoders -> fusion gives (1,20,20)",
+  "expected": "(1, 20, 20)",
+  "observed": "(1, 20, 20)",
+  "note": ""
+ }
+]

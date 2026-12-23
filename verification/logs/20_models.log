@@ -1,0 +1,97 @@
+# step: 20_models
+# cwd: /home/claude/evidence/reconstruction_checks
+# command: /home/claude/venv/bin/python /home/claude/evidence/reconstruction_checks/scripts/20_models.py
+# started_utc: 2026-11-20T01:48:44Z
+# ---- combined stdout+stderr ----
+[OBSERVE] RC-20-00: torch version / device
+      expected='n/a (no pass criterion defined)'
+      observed='2.15.0+cu132 cpu'
+      note=synthetic random weights; outputs are NOT meaningful perception
+[PASS] RC-20-01.B1: camera feature dim (B,512)
+      expected=(1, 512)
+      observed=(1, 512)
+[PASS] RC-20-02.B1: LiDAR feature dim (B,256)
+      expected=(1, 256)
+      observed=(1, 256)
+[PASS] RC-20-03.B1: camera-only occupancy (B,20,20)
+      expected=(1, 20, 20)
+      observed=(1, 20, 20)
+[PASS] RC-20-04.B1: LiDAR-only occupancy (B,20,20)
+      expected=(1, 20, 20)
+      observed=(1, 20, 20)
+[PASS] RC-20-05.B1: fusion occupancy (B,20,20)
+      expected=(1, 20, 20)
+      observed=(1, 20, 20)
+[PASS] RC-20-06.B1: all three occupancy outputs finite and within [0,1]
+      expected=True
+      observed=True
+[PASS] RC-20-01.B4: camera feature dim (B,512)
+      expected=(4, 512)
+      observed=(4, 512)
+[PASS] RC-20-02.B4: LiDAR feature dim (B,256)
+      expected=(4, 256)
+      observed=(4, 256)
+[PASS] RC-20-03.B4: camera-only occupancy (B,20,20)
+      expected=(4, 20, 20)
+      observed=(4, 20, 20)
+[PASS] RC-20-04.B4: LiDAR-only occupancy (B,20,20)
+      expected=(4, 20, 20)
+      observed=(4, 20, 20)
+[PASS] RC-20-05.B4: fusion occupancy (B,20,20)
+      expected=(4, 20, 20)
+      observed=(4, 20, 20)
+[PASS] RC-20-06.B4: all three occupancy outputs finite and within [0,1]
+      expected=True
+      observed=True
+[PASS] RC-20-07: actual tensor entering first fusion FC layer is (B,768) = 512+256
+      expected=(3, 768)
+      observed=(3, 768)
+[PASS] RC-20-08: fusion head layer widths 768->256->128->400
+      expected=[(768, 256), (256, 128), (128, 400)]
+      observed=[(768, 256), (256, 128), (128, 400)]
+[PASS] RC-20-09: config project.yaml dims == code dims
+      expected=(512, 256, 768, 20, 20)
+      observed=(512, 256, 768, 20, 20)
+[PASS] RC-20-10: config 512+256 == 768
+      expected=768
+      observed=768
+[PASS] RC-20-11: fusion rejects swapped feature dims (256-D cam, 512-D lidar)
+      expected='ValueError raised'
+      observed='ValueError: Expected 512-D camera and 256-D LiDAR features'
+[PASS] RC-20-12: fusion rejects wrong camera dim 768
+      expected='ValueError raised'
+      observed='ValueError: Expected 512-D camera and 256-D LiDAR features'
+[PASS] RC-20-13: eval-mode forward is deterministic
+      expected=True
+      observed=True
+[PASS] RC-20-14: joint backward reaches every encoder/fusion parameter (excluding modality occupancy heads)
+      expected=[]
+      observed=[]
+      note=end-to-end gradient flow only; no training quality claimed
+[PASS] RC-20-15.cam: cam state_dict save -> load(weights_only=True) reproduces features
+      expected=True
+      observed=True
+[PASS] RC-20-15.lid: lid state_dict save -> load(weights_only=True) reproduces features
+      expected=True
+      observed=True
+[OBSERVE] RC-20-16: parameter counts (camera, lidar, fusion head)
+      expected='n/a (no pass criterion defined)'
+      observed=[1347536, 265168, 281360]
+[OBSERVE] RC-20-17: CameraCNN accepts non-256 inputs? 64x64 and 480x640 feature shapes
+      expected='n/a (no pass criterion defined)'
+      observed=[(1, 512), (1, 512)]
+      note=adaptive pooling makes the model size-agnostic, so the training script's lack of a 256x256 resize is not caught by shape errors
+[OBSERVE] RC-20-18: LidarCNN accepts 180/360/720 beams? feature shapes
+      expected='n/a (no pass criterion defined)'
+      observed=[(1, 256), (1, 256), (1, 256)]
+[OBSERVE] RC-20-19: random-weight fusion output mean on random inputs (should be ~0.5; shows weights are untrained)
+      expected='n/a (no pass criterion defined)'
+      observed=0.4984073340892792
+[PASS] RC-20-20: offline pipeline raw(480x640x3, 360 beams) -> preprocess -> encoders -> fusion gives (1,20,20)
+      expected=(1, 20, 20)
+      observed=(1, 20, 20)
+
+SUMMARY 20_models {'OBSERVE': 5, 'PASS': 23}
+# ---- end ----
+# finished_utc: 2026-11-20T01:48:48Z
+# exit_code: 0

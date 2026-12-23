@@ -1,0 +1,74 @@
+[
+ {
+  "id": "RC-71-01",
+  "status": "PASS",
+  "description": "valid NPZ loads: shapes",
+  "expected": "((24, 64, 64, 3), (24, 360), (24, 20, 20))",
+  "observed": "((24, 64, 64, 3), (24, 360), (24, 20, 20))",
+  "note": ""
+ },
+ {
+  "id": "RC-71-02",
+  "status": "PASS",
+  "description": "missing file -> FileNotFoundError",
+  "expected": "'FileNotFoundError raised'",
+  "observed": "'FileNotFoundError: /tmp/tmp8_0in2ir/nope.npz'",
+  "note": ""
+ },
+ {
+  "id": "RC-71-03",
+  "status": "PASS",
+  "description": "missing 'occupancy' array -> ValueError",
+  "expected": "'ValueError raised'",
+  "observed": "\"ValueError: Missing arrays: ['occupancy']\"",
+  "note": ""
+ },
+ {
+  "id": "RC-71-04",
+  "status": "PASS",
+  "description": "unequal sample counts -> ValueError",
+  "expected": "'ValueError raised'",
+  "observed": "'ValueError: Sample counts differ'",
+  "note": ""
+ },
+ {
+  "id": "RC-71-05",
+  "status": "PASS",
+  "description": "camera not NxHxWx3 -> ValueError",
+  "expected": "'ValueError raised'",
+  "observed": "'ValueError: camera must be NxHxWx3'",
+  "note": ""
+ },
+ {
+  "id": "RC-71-06",
+  "status": "PASS",
+  "description": "lidar not 2-D -> ValueError",
+  "expected": "'ValueError raised'",
+  "observed": "'ValueError: lidar must be NxR'",
+  "note": ""
+ },
+ {
+  "id": "RC-71-07",
+  "status": "PASS",
+  "description": "occupancy not Nx20x20 -> ValueError",
+  "expected": "'ValueError raised'",
+  "observed": "'ValueError: occupancy must be Nx20x20'",
+  "note": ""
+ },
+ {
+  "id": "RC-71-08",
+  "status": "PASS",
+  "description": "pickled object array refused (allow_pickle=False) -> ValueError",
+  "expected": "'ValueError raised'",
+  "observed": "'ValueError: Object arrays cannot be loaded when allow_pickle=False'",
+  "note": ""
+ },
+ {
+  "id": "RC-71-09",
+  "status": "OBSERVE",
+  "description": "value-range validation (occupancy in [0,1], camera dtype/range, lidar units)",
+  "expected": "'n/a (no pass criterion defined)'",
+  "observed": "'not performed by load_dataset'",
+  "note": "loader checks shapes/keys only; docs say occupancy must be in [0,1] but this is not enforced"
+ }
+]

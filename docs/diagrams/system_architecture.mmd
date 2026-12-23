@@ -1,0 +1,22 @@
+flowchart LR
+G[Gazebo robot/world] --> C[camera_node]
+G --> L[lidar_node]
+C --> A[/camera/image_raw/]
+L --> B[/scan/]
+A --> S[sensor_sync_node]
+B --> S
+S --> SI[/sync/image/]
+S --> SL[/sync/scan/]
+SI --> CA[camera_ai_node]
+SL --> LA[lidar_ai_node]
+SI --> F[fusion_node]
+SL --> F
+CA --> CO[camera occupancy]
+LA --> LO[lidar occupancy]
+F --> P[/perception/occupancy/]
+P --> PR[prediction_node]
+P --> N[navigation_node]
+P --> E[evaluation_node]
+PR --> O[/prediction/occupancy/]
+N --> V[/cmd_vel/]
+GT[Ground-truth source] --> E

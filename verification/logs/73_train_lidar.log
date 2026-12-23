@@ -1,0 +1,12 @@
+# step: 73_train_lidar
+# cwd: /home/claude/evidence/reconstruction_checks
+# command: /home/claude/venv/bin/python /home/claude/scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/scripts/train_models.py --dataset /home/claude/evidence/reconstruction_checks/inputs/synthetic_dataset.npz --config lidar --epochs 3 --batch-size 8 --output /home/claude/scratch_run/ckpt
+# started_utc: 2026-11-20T01:49:06Z
+# ---- combined stdout+stderr ----
+epoch=1 train_loss=0.686168 validation_loss=0.656644
+epoch=2 train_loss=0.625955 validation_loss=0.520992
+epoch=3 train_loss=0.449721 validation_loss=0.286630
+/home/claude/scratch_run/ckpt/lidar_encoder_reconstructed.pt
+# ---- end ----
+# finished_utc: 2026-11-20T01:49:11Z
+# exit_code: 0

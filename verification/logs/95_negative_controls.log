@@ -1,0 +1,25 @@
+# step: 95_negative_controls
+# cwd: /home/claude/evidence/reconstruction_checks
+# command: env PY=/home/claude/venv/bin/python bash /home/claude/evidence/reconstruction_checks/scripts/95_negative_controls.sh
+# started_utc: 2026-11-20T01:49:13Z
+# ---- combined stdout+stderr ----
+mutant=M1_iou_formula_wrong  check=40_metrics.py  exit=1  FAIL_lines=6  (expected: exit=1 and FAIL_lines>0)
+      [FAIL] RC-40-03: 2-column offset: overlap 8, each 16 (tp8 fp8 fn8; IoU 8/24)
+      [FAIL] RC-40-05: under-prediction: 4x4 pred inside 6x6 gt (tp16 fp0 fn20)
+      [FAIL] RC-40-08: threshold is inclusive: 0.5 and 0.9 positive, 0.4999 negative (tp2 fn1)
+mutant=M2_cv_direction_flipped  check=50_const_velocity.py  exit=1  FAIL_lines=8  (expected: exit=1 and FAIL_lines>0)
+      [FAIL] RC-50-01: +1 col/frame, steps=1: block cols 5:9 -> 6:10
+      [FAIL] RC-50-02: +1 col/frame, steps=2: -> cols 7:11
+      [FAIL] RC-50-04: diagonal (+1,+1)
+mutant=M3_lidar_norm_wrong  check=30_preprocess.py  exit=1  FAIL_lines=5  (expected: exit=1 and FAIL_lines>0)
+      [FAIL] RC-30-22: [0.2, 2.85, 5.5] -> [0, 0.5, 1]
+      [FAIL] RC-30-23: linspace(min,max) maps to linspace(0,1)
+      [FAIL] RC-30-24: out-of-range clipped: [0,0.1,6,100] -> [0,0,1,1]
+mutant=M4_nav_roi_moved_behind  check=60_mock_ros_nodes.py  exit=1  FAIL_lines=5  (expected: exit=1 and FAIL_lines>0)
+      [FAIL] RC-60-N02: cell(9,14)=65 (== threshold) in ROI -> turn  [(linear.x, angular.z)]
+      [FAIL] RC-60-N04: ROI corner (8,12)=100 -> turn  [(linear.x, angular.z)]
+      [FAIL] RC-60-N05: ROI corner (11,17)=100 -> turn  [(linear.x, angular.z)]
+mutant=M5_fusion_dim_wrong  check=20_models.py  exit=1  FAIL_lines=0  (expected: exit=1 and FAIL_lines>0)
+# ---- end ----
+# finished_utc: 2026-11-20T01:49:19Z
+# exit_code: 0

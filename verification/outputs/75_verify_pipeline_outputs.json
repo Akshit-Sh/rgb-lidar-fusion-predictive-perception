@@ -1,0 +1,98 @@
+[
+ {
+  "id": "RC-75-01",
+  "status": "PASS",
+  "description": "evaluate_npz.py CSV == hand-derived micro-aggregate (tp21 fp4 fn4 tn771 P=R=F1=.84 IoU=21/29)",
+  "expected": "[21, 4, 4, 771, 0.84, 0.84, 0.7241379310344828, 0.84]",
+  "observed": "[21.0, 4.0, 4.0, 771.0, 0.84, 0.84, 0.7241379310344828, 0.8399999999999999]",
+  "note": "input: inputs/synthetic_pred_gt.npz, soft preds 0.9/0.1, 2 samples; synthetic arithmetic check only"
+ },
+ {
+  "id": "RC-75-02.camera",
+  "status": "PASS",
+  "description": "train_models.py wrote camera_encoder_reconstructed.pt",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-75-03.camera",
+  "status": "PASS",
+  "description": "camera checkpoint loads (weights_only=True) and runs",
+  "expected": "((1, 512), (1, 20, 20))",
+  "observed": "((1, 512), (1, 20, 20))",
+  "note": ""
+ },
+ {
+  "id": "RC-75-04.camera",
+  "status": "PASS",
+  "description": "3 epochs logged with finite losses",
+  "expected": "(3, True)",
+  "observed": "(3, True)",
+  "note": ""
+ },
+ {
+  "id": "RC-75-05.camera",
+  "status": "OBSERVE",
+  "description": "loss trajectory on synthetic RANDOM labels (train_loss by epoch)",
+  "expected": "'n/a (no pass criterion defined)'",
+  "observed": "[0.641395, 0.308456, 0.264905]",
+  "note": "not evidence of learning or accuracy"
+ },
+ {
+  "id": "RC-75-02.lidar",
+  "status": "PASS",
+  "description": "train_models.py wrote lidar_encoder_reconstructed.pt",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-75-03.lidar",
+  "status": "PASS",
+  "description": "lidar checkpoint loads (weights_only=True) and runs",
+  "expected": "((1, 256), (1, 20, 20))",
+  "observed": "((1, 256), (1, 20, 20))",
+  "note": ""
+ },
+ {
+  "id": "RC-75-04.lidar",
+  "status": "PASS",
+  "description": "3 epochs logged with finite losses",
+  "expected": "(3, True)",
+  "observed": "(3, True)",
+  "note": ""
+ },
+ {
+  "id": "RC-75-05.lidar",
+  "status": "OBSERVE",
+  "description": "loss trajectory on synthetic RANDOM labels (train_loss by epoch)",
+  "expected": "'n/a (no pass criterion defined)'",
+  "observed": "[0.686168, 0.625955, 0.449721]",
+  "note": "not evidence of learning or accuracy"
+ },
+ {
+  "id": "RC-75-06",
+  "status": "OBSERVE",
+  "description": "train_models.py imports/calls preprocess_camera or preprocess_lidar?",
+  "expected": "'n/a (no pass criterion defined)'",
+  "observed": "(False, False)",
+  "note": "training bypasses the inference preprocessing; camera frames are NOT resized to 256x256 in training (inference resizes), so training/inference input geometry can diverge"
+ },
+ {
+  "id": "RC-75-07",
+  "status": "PASS",
+  "description": "LiDAR: train_models inline normalisation == preprocess_lidar on 50 scans incl NaN/inf/out-of-range",
+  "expected": "array([[[0.63696164, 0.2697867 , 0.04097352, ..., 0.9011081 ,\n         0.3417426 , 0.2389437 ]],\n\n       [[0.821792  , 0.58498263, 0.47658837, ..., 0.9423606 ,\n         0.8022462 , 0.12236755]],\n\n       [[0.12442859, 0.61624175, 0.27120665, ..., 0.268176  ,\n         0.21546148, 0.8483128 ]],\n\n       ...,\n\n       [[0.17200199, 0.62394387, 0.30408633, ..., 0.7892595 ,\n         0.3632717 , 0.21027456]],\n\n       [[0.3859333 , 0.7407132 , 0.77739596, ..., 0.19458939,\n         0.54696834, 0.2672621 ]],\n\n       [[0.8531802 , 0.01527569, 0.96201545, ..., 0.08151451,\n         0.61163116, 0.3010838 ]]], shape=(50, 1, 360), dtype=float32)",
+  "observed": "array([[[0.63696164, 0.2697867 , 0.04097352, ..., 0.9011081 ,\n         0.3417426 , 0.2389437 ]],\n\n       [[0.821792  , 0.58498263, 0.47658837, ..., 0.9423606 ,\n         0.8022462 , 0.12236755]],\n\n       [[0.12442859, 0.61624175, 0.27120665, ..., 0.268176  ,\n         0.21546148, 0.8483128 ]],\n\n       ...,\n\n       [[0.17200199, 0.62394387, 0.30408633, ..., 0.7892595 ,\n         0.3632717 , 0.21027456]],\n\n       [[0.3859333 , 0.7407132 , 0.77739596, ..., 0.19458939,\n         0.54696834, 0.2672621 ]],\n\n       [[0.8531802 , 0.01527569, 0.96201545, ..., 0.08151451,\n         0.61163116, 0.3010838 ]]], shape=(50, 1, 360), dtype=float32)",
+  "note": ""
+ },
+ {
+  "id": "RC-75-08",
+  "status": "OBSERVE",
+  "description": "train_models camera scaling heuristic 'if x.max()>1: x/=255' on an all-ones uint8 dataset -> max after",
+  "expected": "'n/a (no pass criterion defined)'",
+  "observed": "1.0",
+  "note": "heuristic keyed on dataset max: a uint8 dataset whose max pixel is <=1 would be left unscaled (edge case)"
+ }
+]

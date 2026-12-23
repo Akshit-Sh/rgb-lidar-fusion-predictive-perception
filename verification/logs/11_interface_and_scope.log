@@ -1,0 +1,52 @@
+# step: 11_interface_and_scope
+# cwd: /home/claude/evidence/reconstruction_checks
+# command: /home/claude/venv/bin/python /home/claude/evidence/reconstruction_checks/scripts/11_interface_and_scope.py
+# started_utc: 2026-11-20T01:48:39Z
+# ---- combined stdout+stderr ----
+[PASS] RC-11-01: custom .msg/.srv/CMakeLists files present in project
+      expected=[]
+      observed=[]
+      note=ObstacleArray.msg is ABSENT: no custom ROS interface definition exists in this archive
+[PASS] RC-11-02: 'ObstacleArray' referenced in any code/metadata file
+      expected=[]
+      observed=[]
+[OBSERVE] RC-11-03: documents mentioning ObstacleArray (all caveats, no definition)
+      expected='n/a (no pass criterion defined)'
+      observed=['README.md', 'docs/EVIDENCE_AND_RECONSTRUCTION_STATUS.md', 'docs/VERIFICATION_CHECKLIST.md']
+[PASS] RC-11-04: ros_nodes.py imports nav_msgs.msg.OccupancyGrid (static)
+      expected=True
+      observed=True
+[PASS] RC-11-05: number of OccupancyGrid publishers created in ros_nodes.py (static count: perception x3 + prediction)
+      expected=4
+      observed=4
+[NOT_IMPLEMENTED] RC-11-06: ObstacleArray.msg custom message / ObstacleArray publisher
+      expected='feature present'
+      observed='no definition, no usage'
+      note=OccupancyGrid (dense 20x20 raster) is a reconstruction design decision, NOT shown equivalent to ObstacleArray
+[PASS] RC-11-07: recurrent/learned-temporal keywords in package or scripts
+      expected=[]
+      observed=[]
+[PASS] RC-11-08: prediction.py imports only numpy (no torch / no learned model)
+      expected=['numpy']
+      observed=['numpy']
+[NOT_IMPLEMENTED] RC-11-09: learned temporal occupancy predictor (model + training + checkpoint)
+      expected='feature present'
+      observed='none found'
+      note=Only ConstantVelocityGridPredictor exists; it is a non-learned baseline and must not be described as the manuscript's learned predictor
+[NOT_IMPLEMENTED] RC-11-10: fusion-head training script
+      expected='feature present'
+      observed=['smoke_test.py', 'evaluate_npz.py', 'train_models.py']
+      note=train_models.py accepts --config camera|lidar only (confirmed in 72/73 logs); docs state fusion-head training is not implemented
+[NOT_IMPLEMENTED] RC-11-11: goal-seeking / goal_threshold_m handling in navigation
+      expected='feature present'
+      observed="files containing 'goal' (py/yaml): ['project.yaml']"
+      note=navigation_node only publishes forward-or-turn based on a forward ROI
+[NOT_IMPLEMENTED] RC-11-12: Gazebo world / robot model / sensor plugins / ROS 2 workspace build
+      expected='feature present'
+      observed=[]
+      note=none supplied
+
+SUMMARY 11_interface_and_scope {'PASS': 6, 'OBSERVE': 1, 'NOT_IMPLEMENTED': 5}
+# ---- end ----
+# finished_utc: 2026-11-20T01:48:39Z
+# exit_code: 0

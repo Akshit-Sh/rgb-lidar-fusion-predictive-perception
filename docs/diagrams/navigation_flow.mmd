@@ -1,0 +1,8 @@
+flowchart TD
+A[Receive occupancy grid] --> B[Inspect forward central region]
+B --> C{Occupied cells above threshold?}
+C -- Yes --> D[Publish angular velocity]
+C -- No --> E[Publish forward velocity]
+D --> F[Await next grid]
+E --> F
+F --> A

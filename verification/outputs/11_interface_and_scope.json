@@ -1,0 +1,98 @@
+[
+ {
+  "id": "RC-11-01",
+  "status": "PASS",
+  "description": "custom .msg/.srv/CMakeLists files present in project",
+  "expected": "[]",
+  "observed": "[]",
+  "note": "ObstacleArray.msg is ABSENT: no custom ROS interface definition exists in this archive"
+ },
+ {
+  "id": "RC-11-02",
+  "status": "PASS",
+  "description": "'ObstacleArray' referenced in any code/metadata file",
+  "expected": "[]",
+  "observed": "[]",
+  "note": ""
+ },
+ {
+  "id": "RC-11-03",
+  "status": "OBSERVE",
+  "description": "documents mentioning ObstacleArray (all caveats, no definition)",
+  "expected": "'n/a (no pass criterion defined)'",
+  "observed": "['README.md', 'docs/EVIDENCE_AND_RECONSTRUCTION_STATUS.md', 'docs/VERIFICATION_CHECKLIST.md']",
+  "note": ""
+ },
+ {
+  "id": "RC-11-04",
+  "status": "PASS",
+  "description": "ros_nodes.py imports nav_msgs.msg.OccupancyGrid (static)",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-11-05",
+  "status": "PASS",
+  "description": "number of OccupancyGrid publishers created in ros_nodes.py (static count: perception x3 + prediction)",
+  "expected": "4",
+  "observed": "4",
+  "note": ""
+ },
+ {
+  "id": "RC-11-06",
+  "status": "NOT_IMPLEMENTED",
+  "description": "ObstacleArray.msg custom message / ObstacleArray publisher",
+  "expected": "'feature present'",
+  "observed": "'no definition, no usage'",
+  "note": "OccupancyGrid (dense 20x20 raster) is a reconstruction design decision, NOT shown equivalent to ObstacleArray"
+ },
+ {
+  "id": "RC-11-07",
+  "status": "PASS",
+  "description": "recurrent/learned-temporal keywords in package or scripts",
+  "expected": "[]",
+  "observed": "[]",
+  "note": ""
+ },
+ {
+  "id": "RC-11-08",
+  "status": "PASS",
+  "description": "prediction.py imports only numpy (no torch / no learned model)",
+  "expected": "['numpy']",
+  "observed": "['numpy']",
+  "note": ""
+ },
+ {
+  "id": "RC-11-09",
+  "status": "NOT_IMPLEMENTED",
+  "description": "learned temporal occupancy predictor (model + training + checkpoint)",
+  "expected": "'feature present'",
+  "observed": "'none found'",
+  "note": "Only ConstantVelocityGridPredictor exists; it is a non-learned baseline and must not be described as the manuscript's learned predictor"
+ },
+ {
+  "id": "RC-11-10",
+  "status": "NOT_IMPLEMENTED",
+  "description": "fusion-head training script",
+  "expected": "'feature present'",
+  "observed": "['smoke_test.py', 'evaluate_npz.py', 'train_models.py']",
+  "note": "train_models.py accepts --config camera|lidar only (confirmed in 72/73 logs); docs state fusion-head training is not implemented"
+ },
+ {
+  "id": "RC-11-11",
+  "status": "NOT_IMPLEMENTED",
+  "description": "goal-seeking / goal_threshold_m handling in navigation",
+  "expected": "'feature present'",
+  "observed": "\"files containing 'goal' (py/yaml): ['project.yaml']\"",
+  "note": "navigation_node only publishes forward-or-turn based on a forward ROI"
+ },
+ {
+  "id": "RC-11-12",
+  "status": "NOT_IMPLEMENTED",
+  "description": "Gazebo world / robot model / sensor plugins / ROS 2 workspace build",
+  "expected": "'feature present'",
+  "observed": "[]",
+  "note": "none supplied"
+ }
+]

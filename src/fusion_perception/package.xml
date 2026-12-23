@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+ <name>fusion_perception</name><version>1.0.0</version>
+ <description>Reconstructed RGB-LiDAR feature-level fusion system.</description>
+ <maintainer email="maintainer@example.invalid">MCSP-232 project maintainer</maintainer>
+ <license>Apache-2.0</license>
+ <buildtool_depend>ament_python</buildtool_depend>
+ <exec_depend>rclpy</exec_depend><exec_depend>launch_ros</exec_depend><exec_depend>sensor_msgs</exec_depend>
+ <exec_depend>geometry_msgs</exec_depend><exec_depend>nav_msgs</exec_depend>
+ <exec_depend>std_msgs</exec_depend><exec_depend>obstacle_msgs</exec_depend><exec_depend>cv_bridge</exec_depend>
+ <test_depend>python3-pytest</test_depend>
+ <export><build_type>ament_python</build_type></export>
+</package>

@@ -1,0 +1,32 @@
+# step: 00_environment
+# cwd: /home/claude/evidence/reconstruction_checks
+# command: bash -c date -u; uname -a; /home/claude/venv/bin/python --version; /home/claude/venv/bin/python -c 'import torch,numpy,cv2,yaml,pytest;print("torch",torch.__version__,"cuda_available",torch.cuda.is_available());print("numpy",numpy.__version__);print("opencv",cv2.__version__);print("pyyaml",yaml.__version__);print("pytest",pytest.__version__)'; for t in ros2 colcon gazebo gzserver gz rosdep; do printf '%s: ' $t; command -v $t || echo 'NOT FOUND'; done; /home/claude/venv/bin/python -c 'import rclpy' 2>&1 | tail -1; echo; /home/claude/venv/bin/python -m pip freeze 2>/dev/null | grep -iE '^(torch|numpy|opencv|pyyaml|pytest)' 
+# started_utc: 2026-11-20T01:47:59Z
+# ---- combined stdout+stderr ----
+Fri Nov 20 01:47:59 UTC 2026
+Linux vm 6.18.44-fc-v726 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux
+Python 3.13.18
+torch 2.15.0+cu132 cuda_available False
+numpy 2.5.3
+opencv 5.0.0
+pyyaml 6.0.3
+pytest 9.1.1
+ros2: NOT FOUND
+colcon: NOT FOUND
+gazebo: NOT FOUND
+gzserver: NOT FOUND
+gz: NOT FOUND
+rosdep: NOT FOUND
+ModuleNotFoundError: No module named 'rclpy'
+
+numpy==2.5.3
+opencv-contrib-python==5.0.0.93
+opencv-python==5.0.0.93
+opencv-python-headless==5.0.0.93
+pytest==9.1.1
+PyYAML==6.0.3
+pyyaml_env_tag==1.1
+torch==2.15.0
+# ---- end ----
+# finished_utc: 2026-11-20T01:48:39Z
+# exit_code: 0

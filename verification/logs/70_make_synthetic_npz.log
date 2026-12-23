@@ -1,0 +1,9 @@
+# step: 70_make_synthetic_npz
+# cwd: /home/claude/evidence/reconstruction_checks
+# command: /home/claude/venv/bin/python /home/claude/evidence/reconstruction_checks/scripts/70_make_synthetic_npz.py
+# started_utc: 2026-11-20T01:48:52Z
+# ---- combined stdout+stderr ----
+wrote ['synthetic_dataset.npz', 'synthetic_pred_gt.npz'] seed=2026, N=24, camera 64x64x3 uint8, lidar 360 beams (with NaN/inf injected at beams 5,6)
+# ---- end ----
+# finished_utc: 2026-11-20T01:48:52Z
+# exit_code: 0

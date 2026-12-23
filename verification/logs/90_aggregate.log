@@ -1,0 +1,48 @@
+# step: 90_aggregate
+# cwd: /home/claude/evidence/reconstruction_checks
+# command: /home/claude/venv/bin/python /home/claude/evidence/reconstruction_checks/scripts/90_aggregate.py
+# started_utc: 2026-11-20T01:49:19Z
+# ---- combined stdout+stderr ----
+# Check results table (auto-generated)
+
+## Step exit codes
+
+| Step | Exit code |
+|---|---:|
+| `00_environment` | 0 |
+| `01_tree_hash_before` | 0 |
+| `05_inventory` | 0 |
+| `10_syntax_and_static` | 0 |
+| `11_interface_and_scope` | 0 |
+| `21a_pytest_no_pythonpath` | 2 |
+| `21b_pytest_with_pythonpath` | 0 |
+| `21c_pytest_from_package_dir` | 0 |
+| `22_repo_smoke_test_script` | 0 |
+| `20_models` | 0 |
+| `30_preprocess` | 0 |
+| `40_metrics` | 0 |
+| `50_const_velocity` | 0 |
+| `60_mock_ros_nodes` | 0 |
+| `70_make_synthetic_npz` | 0 |
+| `71_data_io` | 0 |
+| `72_train_camera` | 0 |
+| `73_train_lidar` | 0 |
+| `74_evaluate_npz` | 0 |
+| `75_verify_pipeline_outputs` | 0 |
+| `80_tree_hash_after` | 0 |
+| `95_negative_controls` | 0 |
+
+## Per-script counts of individual assertions
+
+| Script | PASS | FAIL | OBSERVE | NOT_IMPLEMENTED |
+|---|---:|---:|---:|---:|
+| `10_syntax_and_static` | 7 | 0 | 2 | 0 |
+| `11_interface_and_scope` | 6 | 0 | 1 | 5 |
+| `20_models` | 23 | 0 | 5 | 0 |
+| `30_preprocess` | 28 | 0 | 2 | 0 |
+| `40_metrics` | 20 | 0 | 1 | 0 |
+| `50_const_velocity` | 18 | 0 | 3 | 0 |
+| `60_mock_ros_nodes` | 45 | 0 | 3 | 1 |
+# ---- end ----
+# finished_utc: 2026-11-20T01:49:19Z
+# exit_code: 0

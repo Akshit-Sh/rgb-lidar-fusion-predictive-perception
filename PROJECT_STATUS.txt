@@ -1,0 +1,12 @@
+PROJECT STATUS: RECONSTRUCTION + NEW SIMULATION FIXTURE
+
+Offline Python suite: 8 passed. Synthetic model smoke test: passed.
+Procedural paired RGB/LiDAR/occupancy dataset generator: added; not original data.
+Episode-level 70/15/15 split and split-packing utility: added.
+Gazebo Classic world + differential-drive robot SDF: added; runtime unverified.
+ROS obstacle_msgs package + ObstacleArray adapter node: added; colcon build unverified.
+Original report dataset/checkpoints/world/message definitions: not supplied.
+ROS 2 Humble and Gazebo end-to-end validation: blocked in current environment.
+Independent reproduction of manuscript metrics: not achieved.
+
+See docs/REPRODUCTION_STATUS_DEC2026.md and docs/EVIDENCE_AND_RECONSTRUCTION_STATUS.md.

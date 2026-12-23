@@ -1,0 +1,74 @@
+[
+ {
+  "id": "RC-10-01",
+  "status": "PASS",
+  "description": "ast.parse on all 13 .py files in main tree",
+  "expected": "[]",
+  "observed": "[]",
+  "note": ""
+ },
+ {
+  "id": "RC-10-02",
+  "status": "PASS",
+  "description": "ast.parse on 15 .py files inside reference/original_uploaded_reconstruction.zip",
+  "expected": "[]",
+  "observed": "[]",
+  "note": "secondary: retained starter archive, not the main package"
+ },
+ {
+  "id": "RC-10-03",
+  "status": "PASS",
+  "description": "project.yaml parses as YAML",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-10-04",
+  "status": "PASS",
+  "description": "package.xml parses as XML",
+  "expected": "True",
+  "observed": "True",
+  "note": ""
+ },
+ {
+  "id": "RC-10-05",
+  "status": "PASS",
+  "description": "9 console_scripts entry points declared",
+  "expected": "9",
+  "observed": "9",
+  "note": ""
+ },
+ {
+  "id": "RC-10-06",
+  "status": "PASS",
+  "description": "every entry-point function exists in ros_nodes.py (static AST check)",
+  "expected": "[]",
+  "observed": "[]",
+  "note": ""
+ },
+ {
+  "id": "RC-10-07",
+  "status": "PASS",
+  "description": "all entry-point names appear in system.launch.py node list",
+  "expected": "[]",
+  "observed": "[]",
+  "note": ""
+ },
+ {
+  "id": "RC-10-08",
+  "status": "OBSERVE",
+  "description": "launch file imports launch_ros; package.xml exec_depends on launch_ros?",
+  "expected": "'n/a (no pass criterion defined)'",
+  "observed": "False",
+  "note": "static observation only; colcon/rosdep not run"
+ },
+ {
+  "id": "RC-10-09",
+  "status": "OBSERVE",
+  "description": "project.yaml is read by any python source? (grep 'yaml' in package/scripts)",
+  "expected": "'n/a (no pass criterion defined)'",
+  "observed": "False",
+  "note": "False => config/project.yaml values are documentation only; nodes use hard-coded defaults"
+ }
+]

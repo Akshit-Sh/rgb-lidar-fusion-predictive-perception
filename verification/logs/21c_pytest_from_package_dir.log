@@ -1,0 +1,20 @@
+# step: 21c_pytest_from_package_dir
+# cwd: /home/claude/scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/src/fusion_perception
+# command: /home/claude/venv/bin/python -m pytest test -p no:cacheprovider -v --junitxml=/home/claude/evidence/reconstruction_checks/outputs/pytest_21c_from_package_dir.xml
+# started_utc: 2026-11-20T01:48:40Z
+# ---- combined stdout+stderr ----
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /home/claude/venv/bin/python
+rootdir: /home/claude/scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/src/fusion_perception
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 3 items
+
+test/test_core.py::test_perfect_metrics PASSED                           [ 33%]
+test/test_core.py::test_shape_validation PASSED                          [ 66%]
+test/test_core.py::test_prediction_shape PASSED                          [100%]
+
+- generated xml file: /home/claude/evidence/reconstruction_checks/outputs/pytest_21c_from_package_dir.xml -
+============================== 3 passed in 0.06s ===============================
+# ---- end ----
+# finished_utc: 2026-11-20T01:48:40Z
+# exit_code: 0

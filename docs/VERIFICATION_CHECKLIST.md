@@ -1,0 +1,22 @@
+# Verification checklist
+
+- [ ] Build succeeds on Ubuntu 22.04 / ROS 2 Humble
+- [ ] Install dependencies with rosdep
+- [ ] Verify camera and LiDAR input topic remappings
+- [ ] Verify timestamps, frame IDs and synchronisation tolerance
+- [ ] Confirm whether historical custom ObstacleArray interface exists
+- [ ] Confirm occupancy grid orientation, origin and resolution
+- [ ] Supply original/provenance-documented data and labels
+- [ ] Train camera and LiDAR encoders; record hyperparameters and seeds
+- [ ] Implement and validate fusion-head training
+- [ ] Verify model checkpoints and inference
+- [ ] Supply Gazebo world, robot model and sensor plugins
+- [ ] Verify one active publisher during sequential trials
+- [ ] Record rosbag2 and raw logs
+- [ ] Recalculate metrics from held-out predictions and ground truth
+- [ ] Verify confusion matrix, precision, recall, IoU and F1
+- [ ] Measure latency with documented timing boundary
+- [ ] Verify episode-level navigation results
+- [ ] Verify prediction model type, horizon and error calculation
+- [ ] Regenerate figures from measured data
+- [ ] Disclose reconstruction status in academic report

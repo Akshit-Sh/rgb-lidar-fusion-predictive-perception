@@ -1,0 +1,9 @@
+# step: 01_tree_hash_before
+# cwd: /home/claude/evidence/reconstruction_checks
+# command: bash -c cd '/home/claude/scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project' && find . -type f -print0 | sort -z | xargs -0 sha256sum | tee '/home/claude/evidence/reconstruction_checks/outputs/source_tree_sha256_before.txt' | wc -l
+# started_utc: 2026-11-20T01:48:39Z
+# ---- combined stdout+stderr ----
+52
+# ---- end ----
+# finished_utc: 2026-11-20T01:48:39Z
+# exit_code: 0

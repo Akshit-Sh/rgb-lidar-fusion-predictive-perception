@@ -1,0 +1,16 @@
+erDiagram
+EPISODE ||--o{ FRAME : contains
+FRAME ||--|| GROUND_TRUTH_GRID : labelled_by
+FRAME ||--o{ OCCUPANCY_ESTIMATE : generates
+MODEL_CHECKPOINT ||--o{ OCCUPANCY_ESTIMATE : produces
+EPISODE ||--o{ NAVIGATION_RESULT : has
+EPISODE ||--o{ EVALUATION_RECORD : aggregates
+DATA_SPLIT ||--o{ FRAME : assigns
+EPISODE { int episode_id PK }
+FRAME { int episode_id FK int frame_index float timestamp string split_name FK }
+GROUND_TRUTH_GRID { int episode_id FK int frame_index FK binary grid_20x20 }
+DATA_SPLIT { string split_name PK }
+MODEL_CHECKPOINT { string checkpoint_id PK string modality string file_path }
+OCCUPANCY_ESTIMATE { int episode_id FK int frame_index FK string checkpoint_id FK }
+NAVIGATION_RESULT { int episode_id FK string outcome float path_length_m float completion_time_s }
+EVALUATION_RECORD { string configuration float precision float recall float iou float f1 }

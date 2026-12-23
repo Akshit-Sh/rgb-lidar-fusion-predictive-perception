@@ -1,0 +1,10 @@
+flowchart TD
+A[Receive camera message] --> C[Store image and timestamp]
+B[Receive LiDAR message] --> D[Store scan and timestamp]
+C --> E{Both available?}
+D --> E
+E -- No --> F[Wait]
+E -- Yes --> G{Timestamp difference within tolerance?}
+G -- No --> H[Await newer observation]
+G -- Yes --> I[Publish paired messages]
+I --> J[Clear buffers]

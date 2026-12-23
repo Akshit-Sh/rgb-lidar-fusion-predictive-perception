@@ -1,0 +1,20 @@
+# step: 21b_pytest_with_pythonpath
+# cwd: /home/claude/evidence/reconstruction_checks
+# command: env PYTHONPATH=/home/claude/scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/src/fusion_perception /home/claude/venv/bin/python -m pytest /home/claude/scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/src/fusion_perception/test -p no:cacheprovider -v --junitxml=/home/claude/evidence/reconstruction_checks/outputs/pytest_21b_with_pythonpath.xml
+# started_utc: 2026-11-20T01:48:40Z
+# ---- combined stdout+stderr ----
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /home/claude/venv/bin/python
+rootdir: /home/claude/scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/src/fusion_perception
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 3 items
+
+../../scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/src/fusion_perception/test/test_core.py::test_perfect_metrics PASSED [ 33%]
+../../scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/src/fusion_perception/test/test_core.py::test_shape_validation PASSED [ 66%]
+../../scratch_run/src/MCSP232_RGB_LiDAR_Fusion_Project/src/fusion_perception/test/test_core.py::test_prediction_shape PASSED [100%]
+
+- generated xml file: /home/claude/evidence/reconstruction_checks/outputs/pytest_21b_with_pythonpath.xml -
+============================== 3 passed in 0.07s ===============================
+# ---- end ----
+# finished_utc: 2026-11-20T01:48:40Z
+# exit_code: 0

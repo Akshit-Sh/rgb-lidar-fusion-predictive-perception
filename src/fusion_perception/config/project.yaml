@@ -1,0 +1,19 @@
+topics:
+  camera: /camera/image_raw
+  lidar: /scan
+  sync_image: /sync/image
+  sync_scan: /sync/scan
+  perception: /perception/occupancy
+  prediction: /prediction/occupancy
+  ground_truth: /ground_truth/occupancy
+  cmd_vel: /cmd_vel
+camera: {width: 640, height: 480, fps: 30, model_input: 256}
+lidar: {samples: 360, hz: 20, min_range: 0.20, max_range: 5.50}
+sync: {output_hz: 10, tolerance_sec: 0.05} # reconstruction default; verify
+occupancy: {width: 20, height: 20, resolution_m: 0.25}
+fusion: {camera_feature_dim: 512, lidar_feature_dim: 256, concatenated_dim: 768}
+navigation:
+  forward_speed: 0.20
+  turn_speed: 0.60
+  obstacle_threshold: 65
+  goal_threshold_m: 0.20

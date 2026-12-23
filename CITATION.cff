@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this reconstructed software, cite the associated project report and identify the software as a reconstruction, not the historical experimental source."
+title: "Multimodal Predictive Perception for Autonomous Mobile Robots: Reconstructed ROS 2 and PyTorch Package"
+authors:
+  - family-names: Sharma
+    given-names: Akshit
+type: software
+license: Apache-2.0
+url: https://zenodo.org/records/22721365
