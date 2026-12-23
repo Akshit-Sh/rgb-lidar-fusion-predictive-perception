@@ -86,3 +86,30 @@ occupancy observations and controlled simulation experiments.
 
 This implementation must not be described as a reproduction of the
 report's learned temporal predictor.
+
+## Synthetic multi-obstacle prediction evaluation
+
+The classical `MultiObstacleGridPredictor` has been evaluated separately
+from the live ROS prediction pipeline. The experiments compare stationary,
+global-centroid and connected-component multi-obstacle prediction on
+procedurally generated occupancy grids.
+
+The evaluation includes clean independent-motion scenarios, stress cases
+involving merging, crossing and missed detections, and noisy observations.
+A repeated-seed study evaluates 30 noise realizations for one fixed motion
+configuration. Paired bootstrap intervals compare the multi-obstacle
+predictor against both baselines.
+
+The results show that independent component motion estimation can help
+under the tested synthetic conditions, but performance is scenario
+dependent. In particular, component merging can destroy the individual
+motion information needed for reliable prediction.
+
+See
+`experiments/multi_obstacle_prediction/EXPERIMENT_REPORT.md`
+for the experiment design, numerical results and limitations.
+
+These experiments do not validate the live learned fusion model, the
+report's historical temporal predictor, Gazebo obstacle-motion prediction
+or physical robot performance. The classical predictor remains separate
+from the live ROS prediction node.

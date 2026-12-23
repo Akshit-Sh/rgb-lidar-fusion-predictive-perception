@@ -1,0 +1,48 @@
+{
+  "experiment": "multi_obstacle_prediction_robustness",
+  "status": "synthetic_algorithm_stress_evaluation",
+  "scenarios": [
+    "merging",
+    "crossing",
+    "missed_detection",
+    "noisy_observations"
+  ],
+  "predictors": [
+    "stationary",
+    "global_centroid",
+    "multi_obstacle"
+  ],
+  "grid_shape": [
+    40,
+    40
+  ],
+  "obstacle_size_cells": [
+    3,
+    3
+  ],
+  "forecast_horizons": [
+    1,
+    2
+  ],
+  "occupancy_threshold": 0.5,
+  "multi_obstacle_max_match_distance_cells": 5.0,
+  "noise": {
+    "occupied_cell_dropout_probability": 0.1,
+    "empty_cell_false_positive_probability": 0.005,
+    "previous_observation_seed": 20261223,
+    "current_observation_seed": 20261224
+  },
+  "aggregation": "Unweighted arithmetic mean across four stress scenarios.",
+  "python_version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "numpy_version": "1.21.5",
+  "scipy_version": "1.8.0",
+  "git_commit": "9cc3b329ade455d76484f1d21e88b1e7cd8c0fab",
+  "limitations": [
+    "Procedurally generated synthetic occupancy grids.",
+    "No real sensor data or Gazebo ground truth.",
+    "Only one deterministic realization per scenario.",
+    "Crossing scenario includes obstacle overlap.",
+    "No learned temporal predictor is evaluated."
+  ]
+}

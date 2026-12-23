@@ -1,0 +1,41 @@
+{
+  "experiment": "repeated_seed_noise_robustness",
+  "status": "synthetic_algorithm_stress_evaluation",
+  "scenario": "noisy_observations",
+  "seed_count": 30,
+  "base_seed": 20270000,
+  "seed_policy": "Previous and current observations use distinct deterministic seeds for each realization.",
+  "grid_shape": [
+    40,
+    40
+  ],
+  "obstacle_size_cells": [
+    3,
+    3
+  ],
+  "occupied_cell_dropout_probability": 0.1,
+  "empty_cell_false_positive_probability": 0.005,
+  "forecast_horizons": [
+    1,
+    2
+  ],
+  "predictors": [
+    "stationary",
+    "global_centroid",
+    "multi_obstacle"
+  ],
+  "aggregation": "Mean and sample standard deviation across seeds.",
+  "standard_deviation": "Sample standard deviation, ddof=1.",
+  "ground_truth": "Clean procedural future occupancy grids.",
+  "python_version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "numpy_version": "1.21.5",
+  "scipy_version": "1.8.0",
+  "limitations": [
+    "One fixed obstacle-motion configuration.",
+    "Procedurally generated observations, not real sensor data.",
+    "One noise model and fixed noise probabilities.",
+    "No Gazebo or physical robot validation.",
+    "No learned temporal predictor is evaluated."
+  ]
+}

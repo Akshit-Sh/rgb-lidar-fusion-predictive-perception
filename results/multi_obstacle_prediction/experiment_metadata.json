@@ -1,0 +1,56 @@
+{
+  "experiment": "controlled_multi_obstacle_grid_prediction",
+  "status": "synthetic_algorithm_validation",
+  "grid_shape": [
+    40,
+    40
+  ],
+  "obstacle_size_cells": [
+    3,
+    3
+  ],
+  "observed_frames": [
+    0,
+    1
+  ],
+  "forecast_horizons": [
+    1,
+    2
+  ],
+  "occupancy_threshold": 0.5,
+  "multi_obstacle_max_match_distance_cells": 5.0,
+  "scenarios": [
+    "single_horizontal",
+    "opposite_directions",
+    "different_directions",
+    "moving_and_stationary",
+    "three_independent"
+  ],
+  "predictors": [
+    "stationary",
+    "global_centroid",
+    "multi_obstacle"
+  ],
+  "metrics": [
+    "IoU",
+    "precision",
+    "recall",
+    "F1",
+    "full_grid_MAE"
+  ],
+  "empty_metric_convention": "Precision, recall, IoU and F1 are zero when their denominators are zero.",
+  "aggregation": "Unweighted arithmetic mean across scenarios for each predictor and forecast horizon.",
+  "random_seed": null,
+  "python_version": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "numpy_version": "1.21.5",
+  "scipy_version": "1.8.0",
+  "git_commit": "9cc3b329ade455d76484f1d21e88b1e7cd8c0fab",
+  "limitations": [
+    "Procedurally generated ground-truth occupancy grids.",
+    "Perfect obstacle observations; no sensor noise or occlusion.",
+    "Constant-velocity trajectories only.",
+    "No Gazebo or physical robot validation.",
+    "No learned temporal predictor is evaluated."
+  ]
+}
