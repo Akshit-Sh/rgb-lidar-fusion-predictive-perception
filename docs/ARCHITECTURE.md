@@ -41,3 +41,48 @@ The exact trained weights and original layer-by-layer implementation are unavail
 ## Runtime prerequisites
 
 The launch file starts nodes only. It does not start Gazebo, spawn a robot, create sensor plugins, provide ground truth, publish TF transforms or supply the report's custom message package. Those are integration tasks, not hidden dependencies that this repository claims to solve.
+
+## Reconstructed temporal prediction baselines
+
+The repository contains two classical occupancy-grid prediction
+implementations in `fusion_perception.prediction`:
+
+- `ConstantVelocityGridPredictor`: estimates a single global
+  displacement from the centroids of occupied cells in two grids.
+  This treats all occupied cells as one aggregate and can therefore
+  perform poorly when multiple obstacles move independently.
+- `MultiObstacleGridPredictor`: identifies connected occupied
+  components independently in the previous and current grids,
+  calculates their centroids, and associates components using
+  greedy nearest-centroid matching within a configurable distance
+  threshold. Each matched current component is shifted according
+  to its estimated displacement and the requested prediction steps.
+  Unmatched current components remain at their observed positions.
+
+The multi-obstacle implementation uses a default occupancy threshold
+of 0.5 and a default maximum matching distance of 5 grid cells.
+Its displacement and prediction horizon are expressed in grid cells,
+not metres or metres per second.
+
+This is a transparent classical motion-estimation baseline, not a
+learned temporal network or a production multi-object tracker.
+It does not maintain persistent object identities, model uncertainty,
+handle occlusion or split/merge events, or guarantee robust matching
+when obstacles cross or move close together. Its greedy association
+is not a globally optimal assignment algorithm.
+
+Synthetic unit tests cover stationary obstacles, independent
+opposite-direction motion, multi-step projection, unmatched current
+components, empty previous observations, and invalid prediction
+steps. These tests establish selected algorithm behaviours on
+controlled arrays; they do not establish prediction accuracy in
+Gazebo or on physical sensors.
+
+The current live fusion model has no verified trained checkpoint.
+Consequently, its occupancy output is not suitable evidence for
+meaningful obstacle prediction. The new predictor is kept separate
+from the live ROS prediction node pending validation with meaningful
+occupancy observations and controlled simulation experiments.
+
+This implementation must not be described as a reproduction of the
+report's learned temporal predictor.

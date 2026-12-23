@@ -46,4 +46,4 @@ These are **report-described protocol values**, not proof that the original data
 
 ## Current repository status
 
-This repository reconstructs selected model, data, utility and ROS node components. It has synthetic-input tests and a small artificial fixture. It is not an independent reproduction of the report's experiments. In particular, the full original episode split, Gazebo world, custom `ObstacleArray` message, learned temporal predictor and historical model checkpoints are unavailable.
+This repository reconstructs selected model, data, utility and ROS node components. It has synthetic-input tests and a small artificial fixture. It is not an independent reproduction of the report's experiments. In particular, the full original episode split, original Gazebo world, original custom message definitions, learned temporal predictor and historical model checkpoints are unavailable. A separate classical `MultiObstacleGridPredictor` baseline has been implemented and tested on synthetic occupancy grids; it is not the report's learned predictor and has not yet been validated against controlled Gazebo obstacle-motion ground truth.
